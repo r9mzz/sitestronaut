@@ -204,7 +204,8 @@ body.onsun{--bg:#110802;--blue:#FFB23F;--line:rgba(255,210,150,.18);--mut:rgba(2
 .shero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:24vh;background:linear-gradient(transparent,#110802);z-index:2}
 .sunwrap{position:absolute;right:-8vw;top:-14vw;width:min(62vw,880px);aspect-ratio:1}
 .sun{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fff6d6 0%,#ffd36b 18%,#ff9a1f 48%,#e85d0c 78%,#a8360a 100%);box-shadow:0 0 80px 20px rgba(255,150,40,.55),0 0 220px 80px rgba(255,110,20,.25)}
-.sun.img{background:url(sun.webp) center/cover;box-shadow:0 0 90px 24px rgba(255,170,60,.5),0 0 240px 90px rgba(255,120,30,.22)}
+.sun.img{background:#c2450a;box-shadow:0 0 90px 24px rgba(255,170,60,.5),0 0 240px 90px rgba(255,120,30,.22)}
+.sun.img:after{content:"";position:absolute;inset:-4.7%;background:url(sun.webp) center/contain no-repeat;animation:spin 300s linear infinite}
 .corona{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55) 30%,rgba(255,140,40,.15) 55%,transparent 70%);animation:pulse 6s ease-in-out infinite}
 .rays{position:absolute;inset:-10%;border-radius:50%;background:repeating-conic-gradient(rgba(255,200,120,.07) 0 4deg,transparent 4deg 13deg);-webkit-mask-image:radial-gradient(circle,transparent 30%,#000 45%,transparent 72%);mask-image:radial-gradient(circle,transparent 30%,#000 45%,transparent 72%);animation:spin 90s linear infinite}
 @keyframes pulse{50%{transform:scale(1.06);opacity:.8}}
@@ -245,7 +246,7 @@ body.onsun .pill.w:hover{background:#FFB23F;border-color:#FFB23F;color:#1a0d02}
 .next li:before{counter-increment:n;content:counter(n);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;background:radial-gradient(circle at 40% 35%,#fff3c4,#FFB23F 60%,#e8700f);color:#3a1a02;box-shadow:0 0 18px rgba(255,170,60,.5)}
 .next span{color:var(--mut);font-size:16px}
 .done{grid-column:1/-1;text-align:center;padding:60px 20px}
-.done .dsun{width:120px;height:120px;margin:0 auto 28px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff6d6,#ffc24a 40%,#f07a12);box-shadow:0 0 80px 20px rgba(255,160,50,.5);animation:pulse 4s ease-in-out infinite}
+.done .dsun{width:120px;height:120px;margin:0 auto 28px;border-radius:50%;background:url(sun.webp) center/109.4% no-repeat;box-shadow:0 0 80px 20px rgba(255,160,50,.5);animation:pulse 4s ease-in-out infinite}
 .done h2{margin:0 auto}.done p{color:var(--mut);max-width:520px;margin:16px auto 28px}
 @media(max-width:860px){.sform{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.next{position:static}.sunwrap{width:120vw;right:-50vw;top:-40vw}.stxt{padding-top:30vh}}
 @media(max-width:420px){#hd .logo{font-size:17px;gap:8px}#hd .logo .mk{width:36px;height:36px}nav{gap:12px}nav .pill{padding:10px 16px;font-size:14px}.nw{font-size:14px}}
@@ -314,7 +315,7 @@ body.onsun .pill.w:hover{background:#FFB23F;border-color:#FFB23F;color:#1a0d02}
 <div class="cta2"><a class="pill w" href="#contact">Start a mission</a><a class="pill" href="#home">Back to the Moon</a></div></section>
 </main>
 <main id="contact" class="view" aria-label="Contact">
-<section class="shero"><div class="sunwrap" aria-hidden="true"><div class="corona"></div><div class="rays"></div><div class="sun" id="sun"></div></div>
+<section class="shero"><div class="sunwrap" aria-hidden="true"><div class="corona"></div><div class="rays"></div><div class="sun img" id="sun"></div></div>
  <div class="stxt"><div class="k ks">Mission control · The Sun</div><h1 class="sh1">Tell us about<br>your mission.</h1>
  <p class="lead3">A few details and we start designing. The first mockup is free, and you only go further if you love it.</p></div></section>
 <section class="band sform">
