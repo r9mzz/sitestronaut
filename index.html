@@ -13,7 +13,7 @@
    LAYOUT: full-bleed hero, two big service panels, live agent chat, mission plan, final launch */
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--mut:rgba(255,255,255,.62);--line:rgba(255,255,255,.14);--blue:#6EA8FF}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-padding-top:72px}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -189,6 +189,14 @@ body.onmars .pill.w:hover{background:#E8703F;border-color:#E8703F;color:#fff}
 @keyframes veil{0%{opacity:0}40%,55%{opacity:1}100%{opacity:0}}
 @media(max-width:860px){.proj,.proj:nth-child(even){grid-template-columns:1fr;gap:34px}.proj:nth-child(even) .shots{order:0}.tel{width:30%}.mars{width:170vw;right:-60vw;bottom:-110vw}#ship{width:70vw}}
 @media(prefers-reduced-motion:reduce){#ship,#veil{display:none}.proj.rv .shots,.proj.rv .pinfo{opacity:1!important;transform:none!important}}
+
+/* smooth junctions */
+.moon{-webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);height:44vh!important;bottom:-8vh!important}
+.hero:after,.mhero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26vh;background:linear-gradient(transparent,var(--bg));pointer-events:none;z-index:2}
+.hero+.band{margin-top:-12vh;position:relative;z-index:3}
+.mhero+.band{margin-top:-10vh;position:relative;z-index:3}
+.cue{z-index:4}
+@media(max-width:860px){.moon{height:32vh!important;bottom:-6vh!important}}
 </style></head><body class="loading">
 <div id="intro" aria-hidden="true"><div class="in"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset="1" stop-color="#3f74e0"/></linearGradient></defs><path d="M4 64 A30 30 0 0 1 60 64 Z" fill="url(#pl2)"/><circle cx="18" cy="50" r="2.4" fill="#fff" opacity=".25"/><circle cx="47" cy="56" r="3" fill="#fff" opacity=".2"/><g transform="translate(30 6.5)"><rect x="-6" y="27" width="12" height="11" rx="4" fill="#fff"/><circle cx="0" cy="20.5" r="8" fill="#fff"/><rect x="-5.4" y="17" width="10.8" height="6.6" rx="3.3" fill="#6EA8FF"/><rect x="-7.5" y="35.5" width="15" height="4.5" rx="2.2" fill="#fff"/><path d="M4.5 38.5 L16 38.5 L19.5 30 L9 30 Z" fill="#cfd6e2"/><rect x="11" y="32.6" width="6" height="1.5" rx=".7" fill="#6EA8FF"/></g><circle cx="54" cy="12" r="1.6" fill="#fff"/><circle cx="9" cy="18" r="1.1" fill="#fff"/></svg><div class="cd" id="cd">T-3</div><div class="bar"><i></i></div></div></div>
 <div id="prog"></div>
@@ -283,7 +291,7 @@ frame();
 const hd=document.getElementById('hd'),moon=document.getElementById('moon'),ew=document.getElementById('ew'),e2=document.getElementById('e2');
 const prog=document.getElementById('prog'),hero=document.querySelector('.hero'),plan=document.querySelector('.plan'),steps=[...document.querySelectorAll('.step')];
 function onScroll(){sy=scrollY;prog.style.transform=`scaleX(${sy/(document.documentElement.scrollHeight-innerHeight||1)})`;hd.classList.toggle('s',sy>40);if(rm)return;const h=innerHeight;
- if(sy<h*1.2){const q=Math.min(1,sy/h);hero.style.opacity=1-q*.5;moon.style.transform=`translateY(${sy*-.18}px)`;ew.style.transform=`translateY(${sy*-.45}px) scale(${1+sy/h*.25})`}
+ if(sy<h*1.2){const q=Math.min(1,sy/h);hero.style.opacity=1-q*.5;document.querySelectorAll('.cue').forEach(c=>c.style.opacity=Math.max(0,1-sy/200));moon.style.transform=`translateY(${sy*-.18}px)`;ew.style.transform=`translateY(${sy*-.45}px) scale(${1+sy/h*.25})`}
  const r=e2.parentElement.getBoundingClientRect();const p=Math.min(1,Math.max(0,1-r.top/h));e2.style.transform=`translateX(-50%) translateY(${(1-p)*30}%) scale(${.85+p*.15})`;
  const pr=plan.getBoundingClientRect();const pp=Math.min(1,Math.max(0,(h*.75-pr.top)/(pr.height+h*.25)));plan.style.setProperty('--pl',pp);steps.forEach((st,i)=>st.classList.toggle('lit',pp>i/4+.02))}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -299,6 +307,16 @@ function play(){box.innerHTML='';box.appendChild(ty);let t=400;
   setTimeout(()=>{ty.classList.remove('on');const m=document.createElement('div');m.className='m '+w;m.textContent=txt;box.insertBefore(m,ty);requestAnimationFrame(()=>m.classList.add('on'))},t);t+=w==='c'?1400:900});
  setTimeout(play,t+4000)}
 const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.3});io2.observe(box);
+
+// smooth wheel scrolling (mouse only)
+let sTarget=scrollY,sCur=scrollY,sRun=false;
+const maxS=()=>document.documentElement.scrollHeight-innerHeight;
+function sLoop(){sCur+=(sTarget-sCur)*.085;if(Math.abs(sTarget-sCur)<.5){sCur=sTarget;sRun=false}window.scrollTo(0,sCur);if(sRun)requestAnimationFrame(sLoop)}
+function sTo(y){sTarget=Math.max(0,Math.min(maxS(),y));if(!sRun){sCur=scrollY;sRun=true;requestAnimationFrame(sLoop)}}
+if(!rm&&matchMedia('(pointer:fine)').matches){
+ addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();if(!sRun)sTarget=scrollY;let d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);sTo(sTarget+d)},{passive:false});
+ addEventListener('scroll',()=>{if(!sRun){sTarget=sCur=scrollY}},{passive:true});
+}
 const intro=document.getElementById('intro'),cd=document.getElementById('cd');
 function launch(){document.body.classList.remove('loading');intro.classList.add('out');setTimeout(()=>intro.remove(),1200)}
 let seen=false;try{seen=sessionStorage.getItem('sx')}catch(e){}
@@ -321,14 +339,14 @@ function viewOf(id){if(id==='work'||id==='projects')return'work';if(id==='launch
 function show(v){views[cur].classList.remove('on');views[v].classList.add('on');cur=v;mars=v==='work';document.body.classList.toggle('onmars',mars);
  if(v==='work'){views.work.querySelectorAll('.rv').forEach(el=>{el.classList.remove('in');io.observe(el)})}onScroll()}
 function go(id,push){const v=viewOf(id);const target=()=>{const el=(id&&id!=='home'&&id!=='work')?document.getElementById(id):null;if(el)el.scrollIntoView();else scrollTo(0,0)};
- if(v===cur){if(id==='home'||id==='work')scrollTo({top:0,behavior:'smooth'});else{const el=document.getElementById(id);el&&el.scrollIntoView({behavior:'smooth'})}return}
+ if(v===cur){if(id==='home'||id==='work')sTo(0);else{const el=document.getElementById(id);if(el)sTo(el.getBoundingClientRect().top+scrollY-70)}return}
  if(rm||busy){show(v);target();return}
  busy=true;ship.className='';veil.className='';void ship.offsetWidth;ship.classList.add(v==='work'?'go':'back');veil.style.background=v==='work'?'radial-gradient(circle at 50% 50%,#6b2410,#0f0604 70%)':'radial-gradient(circle at 50% 50%,#13213d,#000 70%)';veil.classList.add('on');
  setTimeout(()=>{show(v);target()},850);setTimeout(()=>{ship.className='';veil.className='';busy=false},1950)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);e.preventDefault();go(id);try{history.replaceState(null,'','#'+(viewOf(id)==='work'?'work':id))}catch(_){}});
 if(location.hash==='#work'){show('work')}
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(viewOf(id)!==cur)go(id)});
-const marsEl=document.getElementById('mars');addEventListener('scroll',()=>{if(cur==='work'&&!rm)marsEl.style.translate=`0 ${scrollY*-.25}px`},{passive:true});
+const marsEl=document.getElementById('mars');addEventListener('scroll',()=>{if(cur==='work'){document.querySelectorAll('.cue').forEach(c=>c.style.opacity=Math.max(0,1-scrollY/200));if(!rm)marsEl.style.translate=`0 ${scrollY*-.25}px`}},{passive:true});
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='This is a preview: the form is not connected yet.'});
 }
 </script>
