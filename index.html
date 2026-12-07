@@ -249,7 +249,38 @@ body.onsun .pill.w:hover{background:#FFB23F;border-color:#FFB23F;color:#1a0d02}
 @media(max-width:860px){.sform{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.next{position:static}.sunwrap{width:120vw;right:-62vw;top:-58vw}.stxt{padding-top:30vh}}
 @media(max-width:420px){#hd .logo{font-size:17px;gap:8px}#hd .logo .mk{width:36px;height:36px}nav{gap:12px}nav .pill{padding:10px 16px;font-size:14px}.nw{font-size:14px}}
 body.onsun nav a:not(.pill){text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}body.onsun nav .pill{background:rgba(20,8,0,.6)}
-</style></head><body class="loading">
+/* Astro, l'agent astronaute */
+#astro{position:fixed;right:24px;bottom:24px;z-index:70;font-size:15px;transition:opacity .4s,transform .4s}
+body:not(.onhome) #astro{opacity:0;transform:translateY(20px);pointer-events:none}
+.al{display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 7px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(12,16,26,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;cursor:pointer;font:500 15px/1 inherit;font-family:inherit;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .3s}
+.al:hover{transform:translateY(-2px)}
+.al .av{width:44px;height:44px}
+.av{border-radius:50%;background:radial-gradient(circle at 50% 35%,#1b2a4a,#070b14);display:grid;place-items:center;flex:none;position:relative}
+.av svg{width:72%;height:72%;animation:bob 4s ease-in-out infinite}
+.av:after{content:"";position:absolute;right:1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:#4ade80;border:2px solid #0b0f19}
+@keyframes bob{50%{transform:translateY(-2px) rotate(-3deg)}}
+.ap{position:absolute;right:0;bottom:72px;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 130px));display:flex;flex-direction:column;border-radius:24px;border:1px solid rgba(255,255,255,.12);background:rgba(10,13,22,.9);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 90px rgba(0,0,0,.6);overflow:hidden;opacity:0;transform:translateY(16px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+#astro.open .ap{opacity:1;transform:none;pointer-events:auto}
+.ah{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ah .av{width:40px;height:40px}.ah b{display:block;font-weight:600}.ah small{color:var(--mut);font-size:12.5px}
+.ax{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer}
+.am{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.bb{max-width:86%;padding:11px 14px;border-radius:18px;line-height:1.45;animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+.bb.a{background:rgba(255,255,255,.07);border-bottom-left-radius:6px;align-self:flex-start}
+.bb.u{background:#6EA8FF;color:#06101f;border-bottom-right-radius:6px;align-self:flex-end}
+.bb a{color:#9cc4ff;text-decoration:underline}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.dots{display:flex;gap:4px;padding:14px}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{opacity:.25;transform:translateY(-3px)}}
+.aq{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px}
+.aq button{height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(110,168,255,.35);background:transparent;color:#cfe0ff;font:inherit;font-size:13.5px;cursor:pointer}
+.aq button:hover{background:rgba(110,168,255,.12)}
+.af{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+.af input{flex:1;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;padding:0 16px;font:inherit;font-size:15px;outline:none}
+.af input:focus{border-color:rgba(110,168,255,.6)}
+.af button{width:44px;height:44px;border-radius:50%;border:0;background:#6EA8FF;color:#06101f;font-size:18px;cursor:pointer}
+@media(max-width:560px){#astro{right:14px;bottom:14px}.al span:not(.av){display:none}.al{padding:0 7px}.ap{position:fixed;right:10px;left:10px;bottom:84px;width:auto;height:min(70vh,560px)}}
+</style></head><body class="loading onhome">
 <div id="intro" aria-hidden="true"><div class="in"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset="1" stop-color="#3f74e0"/></linearGradient></defs><path d="M4 64 A30 30 0 0 1 60 64 Z" fill="url(#pl2)"/><circle cx="18" cy="50" r="2.4" fill="#fff" opacity=".25"/><circle cx="47" cy="56" r="3" fill="#fff" opacity=".2"/><g transform="translate(30 6.5)"><rect x="-6" y="27" width="12" height="11" rx="4" fill="#fff"/><circle cx="0" cy="20.5" r="8" fill="#fff"/><rect x="-5.4" y="17" width="10.8" height="6.6" rx="3.3" fill="#6EA8FF"/><rect x="-7.5" y="35.5" width="15" height="4.5" rx="2.2" fill="#fff"/><path d="M4.5 38.5 L16 38.5 L19.5 30 L9 30 Z" fill="#cfd6e2"/><rect x="11" y="32.6" width="6" height="1.5" rx=".7" fill="#6EA8FF"/></g><circle cx="54" cy="12" r="1.6" fill="#fff"/><circle cx="9" cy="18" r="1.1" fill="#fff"/></svg><div class="cd" id="cd">T-3</div><div class="bar"><i></i></div></div></div>
 <div id="prog"></div>
 <canvas id="stars"></canvas>
@@ -338,6 +369,7 @@ body.onsun nav a:not(.pill){text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 2px rgba(
 </section>
 </main>
 
+<div id="astro"><div class="ap" role="dialog" aria-label="Chat with Astro"><div class="ah"><div class="av"></div><div><b>Astro</b><small>Sitestronaut assistant · replies instantly</small></div><button class="ax" aria-label="Close">×</button></div><div class="am" aria-live="polite"></div><div class="aq"></div><form class="af"><input placeholder="Ask Astro anything…" aria-label="Your question" maxlength="300"><button aria-label="Send">↑</button></form></div><button class="al" aria-label="Chat with Astro"><span class="av"></span><span>Ask Astro</span></button></div>
 <div id="veil" aria-hidden="true"><div class="vp"><img id="vpi" alt=""><p id="vpt"></p></div></div>
 <footer><span>Sitestronaut · Websites and AI agents</span><span>Earthrise: NASA, Apollo 8, 1968 · Mars: ESA &amp; MPS for OSIRIS Team, CC BY-SA 3.0 IGO<span id="suncred"></span></span></footer>
 <script>
@@ -415,7 +447,7 @@ document.querySelectorAll('#work .rv, #work h2').forEach(el=>io.observe(el));
 const views={home:document.getElementById('home'),work:document.getElementById('work'),contact:document.getElementById('contact')};const ORD={home:0,work:1,contact:2};
 const veil=document.getElementById('veil'),vpi=document.getElementById('vpi'),vpt=document.getElementById('vpt');let cur='home',busy=false;
 function viewOf(id){if(id==='contact')return'contact';if(id==='work'||id==='projects')return'work';if(id==='launch'||!id||id==='home'||id==='top')return'home';const el=document.getElementById(id);return el&&el.closest('#work')?'work':el&&el.closest('#contact')?'contact':'home'}
-function show(v){views[cur].classList.remove('on');views[v].classList.add('on');cur=v;mars=v==='work'?1:v==='contact'?2:0;document.body.classList.toggle('onmars',v==='work');document.body.classList.toggle('onsun',v==='contact');
+function show(v){views[cur].classList.remove('on');views[v].classList.add('on');cur=v;mars=v==='work'?1:v==='contact'?2:0;document.body.classList.toggle('onmars',v==='work');document.body.classList.toggle('onsun',v==='contact');document.body.classList.toggle('onhome',v==='home');
  if(v!=='home'){views[v].querySelectorAll('.rv').forEach(el=>{el.classList.remove('in');io.observe(el)})}onScroll()}
 function go(id,push){const v=viewOf(id);const target=()=>{const el=(id&&id!=='home'&&id!=='work')?document.getElementById(id):null;if(el)el.scrollIntoView();else scrollTo(0,0)};
  if(v===cur){if(id==='home'||id==='work')sTo(0);else{const el=document.getElementById(id);if(el)sTo(el.getBoundingClientRect().top+scrollY-70)}return}
@@ -461,5 +493,44 @@ const s=dt/1000;for(const p of o.ps){const gx=-(ox+p.x-W/2),gy=-(oy+p.y-W/2),gl=
 if(Math.hypot(ox+p.x-W/2,oy+p.y-W/2)<R*.98)continue;const al=(1-k)*.35*p.s;cx.globalAlpha=al;const z=R*.022*p.s;cx.drawImage(spr,ox+p.x-z,oy+p.y-z,z*2,z*2);cx.globalAlpha=al*.5;cx.drawImage(spr,ox+(p.x+px)/2-z*.8,oy+(p.y+py)/2-z*.8,z*1.6,z*1.6)}cx.globalAlpha=1}
 cx.globalCompositeOperation='source-over'}
 requestAnimationFrame(frame)})();
+
+/* Astro : petit agent astronaute (réponses écrites à l'avance, sans IA) */
+(function(){const box=document.getElementById('astro');if(!box)return;const mk=document.querySelector('#hd .mk');
+box.querySelectorAll('.av').forEach(a=>{if(mk){const c=mk.cloneNode(true);c.removeAttribute('class');a.appendChild(c)}});
+const M=box.querySelector('.am'),Q=box.querySelector('.aq'),F=box.querySelector('.af'),I=F.querySelector('input');let started=false,last='';
+const T={
+price:{k:['price','cost','how much','budget','expensive','cheap','quote','€','$','£','pay','tarif','prix'],a:"Every project is priced on what you actually need, so there's no one-size price. The good news: <b>the first mockup is free</b>. You see your site before paying anything, then we send a clear quote.",q:['free','included','human']},
+free:{k:['free','mockup','mock-up','demo','try','sample'],a:"Yes, really free. You tell us about your business, we design a first version of your site, and you only go further if you love it. No commitment.",q:['start','process']},
+agent:{k:['agent','ai','bot','chatbot','assistant','automat','whatsapp','instagram','dm','messages','reply','answer'],a:"An AI agent replies to your clients for you on Instagram, WhatsApp or your website, day and night, in their language. It uses your prices, your hours and your tone, takes bookings, follows up, and hands over to you when a human is needed. I'm a simple example of the idea.",q:['price','process','free']},
+web:{k:['website','site','web','page','shop','store','e-commerce','ecommerce','booking','order','redesign'],a:"We design and code websites from scratch: showcase sites, booking and orders, redesigns, multilingual sites. Fast on every phone, in your colours. No templates.",q:['work','price','free']},
+tpl:{k:['template','wordpress','wix','shopify','squarespace','builder','webflow'],a:"No templates and no page builder: every site is designed and coded from scratch for your business.",q:['work','free']},
+time:{k:['how long','time','when','fast','quick','deadline','delay','weeks','days','soon'],a:"It depends on the size of the project. After a short briefing we give you a timeline along with your quote, so you know exactly when you'll launch.",q:['process','free']},
+process:{k:['how does','how do','process','step','work with','start','begin','method'],a:"Four steps. <b>Briefing</b>: you tell us about your business. <b>Free mockup</b>: we design a first version. <b>Launch</b>: your site goes live and your agents learn your answers. <b>Orbit</b>: we keep everything running and adjust as you grow.",q:['start','price']},
+lang:{k:['language','english','french','français','spanish','arabic','multilingual','translate','country','countries','worldwide','international','where are you','based'],a:"We work with businesses worldwide, in English and French. Your website and your agents can speak several languages, so each client is answered in their own.",q:['agent','free']},
+host:{k:['host','domain','maintenance','maintain','update','change','edit','support','after'],a:"We can keep everything running for you and adjust your site and agents as your business grows. The details are part of your quote.",q:['price','human']},
+seo:{k:['seo','google','rank','search','visible','visibility'],a:"Our sites are fast and properly built, which Google likes. We won't promise you a ranking though: nobody honest can.",q:['web','free']},
+work:{k:['example','portfolio','your work','previous','clients','projects','show me','see'],a:'Of course. Have a look at <a href="#work">our work</a>, landed on Mars.',q:['free','price']},
+human:{k:['human','person','talk','call','phone','email','contact','someone','team','real'],a:'A real person reads every request. Send us a few details on <a href="#contact">the contact page</a> and we get back to you.',q:[]},
+hi:{k:['hello','hi','hey','bonjour','salut','yo','good morning','good evening'],a:"Hi! Ask me anything about websites, AI agents, prices or how we work.",q:['price','agent','process']},
+thx:{k:['thank','thanks','merci','great','cool','perfect','awesome'],a:"You're welcome. Whenever you're ready, the first mockup is on us.",q:['start']}
+};
+const C={price:'How much does it cost?',free:'Is the mockup really free?',agent:"What's an AI agent?",process:'How does it work?',work:'Show me your work',human:'Talk to a human',included:"What do you build?",web:"What do you build?",start:'Start my free mockup'};
+const ALIAS={included:'web',start:'start'};
+function add(h,who){const d=document.createElement('div');d.className='bb '+who;d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d}
+function chips(list){Q.innerHTML='';list.forEach(id=>{const b=document.createElement('button');b.type='button';b.textContent=C[id];b.onclick=()=>ask(C[id],id);Q.appendChild(b)})}
+function say(h,next){Q.innerHTML='';const t=document.createElement('div');t.className='bb a dots';t.innerHTML='<i></i><i></i><i></i>';M.appendChild(t);M.scrollTop=M.scrollHeight;
+setTimeout(()=>{t.remove();add(h,"a");chips(next||[]);M.scrollTop=M.scrollHeight},Math.min(1400,500+h.length*6))}
+function match(q){const x=' '+q.toLowerCase()+' ';let best=null,sc=0;for(const id in T){let n=0;for(const k of T[id].k){if(k.length<=3?new RegExp('[^a-z]'+k.replace(/[$€£]/g,'\\$&')+'[^a-z]').test(x):x.includes(k))n+=k.length}if(n>sc){sc=n;best=id}}return best}
+function ask(text,id){add(text.replace(/</g,'&lt;'),'u');last=text;
+if(id==='start'){say('Great, let\'s do it. I\'m taking you to <a href="#contact">the mission form</a>: it takes two minutes.',[]);setTimeout(()=>{box.classList.remove('open');document.querySelector('#hd .pill')?.click()},1900);return}
+const k=id&&T[ALIAS[id]||id]?ALIAS[id]||id:match(text);
+if(k){say(T[k].a,T[k].q)}else{say("Good question. I'd rather not guess: a real person from the team will answer you. I'll put your question in the contact form for you.",['human']);const m=document.querySelector('#req [name=msg]');if(m&&!m.value)m.value=text}}
+function open(){box.classList.add('open');if(!started){started=true;say("Hi, I'm Astro, the Sitestronaut assistant. I can tell you about our websites, our AI agents, prices and how we work. What would you like to know?",['price','agent','process','work','human'])}setTimeout(()=>I.focus({preventScroll:true}),350)}
+box.querySelector('.al').onclick=()=>box.classList.contains('open')?box.classList.remove('open'):open();
+box.querySelector('.ax').onclick=()=>box.classList.remove('open');
+F.onsubmit=e=>{e.preventDefault();const v=I.value.trim();if(!v)return;I.value='';ask(v)};
+M.addEventListener('click',e=>{if(e.target.closest('a'))box.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove('open')});
+})();
 </script>
 </body></html>
