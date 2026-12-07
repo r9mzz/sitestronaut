@@ -176,7 +176,7 @@ body.onmars .pill.w:hover{background:#E8703F;border-color:#E8703F;color:#fff}
 /* transition : on traverse le noir vers la planète suivante */
 #veil{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;background:#000;display:grid;place-items:center}
 #veil .vp{display:grid;justify-items:center;gap:26px}
-#veil img{width:min(34vw,300px);aspect-ratio:1;object-fit:contain;opacity:0}#veil img.sq{border-radius:24px;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#veil img{width:min(34vw,300px);aspect-ratio:1;object-fit:contain;opacity:0}
 #veil p{margin:0;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.6);opacity:0;font-weight:500}
 #veil.on{animation:veil 1.6s cubic-bezier(.65,0,.35,1) forwards}
 #veil.on img{animation:vpimg 1.6s cubic-bezier(.3,0,.2,1) forwards}
@@ -347,10 +347,16 @@ body:not(.onhome) #astro{opacity:0;transform:translateY(20px);pointer-events:non
 /* Station spatiale : pages légales */
 body.onstation{--bg:#05080c;--blue:#9EDFF0;--line:rgba(200,230,255,.14);--mut:rgba(220,235,245,.64);background:#05080c}
 body.onstation .pill.w:hover{background:#9EDFF0;border-color:#9EDFF0;color:#04121a}
-.lhero{position:relative;height:92vh;min-height:620px;overflow:hidden}
-.lhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:kb 40s ease-in-out infinite alternate;opacity:.92}
-@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,1%)}}
-.lhero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,12,.55) 0%,rgba(5,8,12,.1) 35%,rgba(5,8,12,.55) 70%,#05080c 100%),linear-gradient(90deg,rgba(5,8,12,.75),transparent 60%);z-index:1}
+.lhero{position:relative;height:96vh;min-height:640px;overflow:hidden;background:radial-gradient(70% 55% at 72% 105%,rgba(70,140,230,.28),transparent 70%),radial-gradient(40% 40% at 70% 40%,rgba(158,223,240,.08),transparent 70%)}
+.stwrap{position:absolute;right:3vw;top:17vh;width:min(54vw,900px);aspect-ratio:1182/728}
+.stfloat{position:absolute;inset:0;animation:stf 11s ease-in-out infinite;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(158,223,240,.12))}
+.view.on .stfloat{animation:stin 2.4s cubic-bezier(.2,.7,.1,1) both,stf 11s 2.4s ease-in-out infinite}
+.st{width:100%;height:100%;display:block}
+.glint{position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);background-size:260% 100%;-webkit-mask:url(station-cut.webp) center/100% 100% no-repeat;mask:url(station-cut.webp) center/100% 100% no-repeat;mix-blend-mode:overlay;animation:glint 8s ease-in-out infinite}
+@keyframes stf{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-18px) rotate(1deg)}}
+@keyframes stin{from{opacity:0;transform:translate(8%,-6%) scale(.9) rotate(-4deg)}}
+@keyframes glint{0%,35%{background-position:120% 0}75%,100%{background-position:-20% 0}}
+.lhero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,12,.7),transparent 55%),linear-gradient(transparent 70%,#05080c);z-index:1;pointer-events:none}
 .ltxt{position:absolute;z-index:2;left:max(5vw,20px);bottom:12vh;width:min(720px,90vw)}
 .ltabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 .ltabs .pill:not(.w),.lback .pill:not(.w){background:rgba(5,8,12,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -367,7 +373,7 @@ body.onstation .pill.w:hover{background:#9EDFF0;border-color:#9EDFF0;color:#0412
 mark.todo{background:rgba(255,196,80,.12);color:#ffcf70;border:1px dashed rgba(255,196,80,.55);border-radius:6px;padding:1px 6px;font-size:.92em}
 .lback{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
 footer .fl{display:flex;gap:18px}footer .fl a:hover{color:#fff}
-@media(max-width:760px){.lhero{height:78svh;min-height:540px}.lhero img{object-position:46% 40%}.ltxt{bottom:7vh;left:20px;right:20px;width:auto}.lgrid{grid-template-columns:1fr;gap:12px;margin-top:32px}.lcard{padding:24px 22px}.ltabs .pill,.lback .pill{flex:1}}
+@media(max-width:760px){.lhero{height:90svh;min-height:640px}.stwrap{width:96vw;right:2vw;top:104px}.ltxt{bottom:4vh;left:20px;right:20px;width:auto}.lgrid{grid-template-columns:1fr;gap:12px;margin-top:32px}.lcard{padding:24px 22px}.ltabs .pill,.lback .pill{flex:1}}
 </style></head><body class="loading onhome">
 <div id="intro" aria-hidden="true"><div class="in"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset="1" stop-color="#3f74e0"/></linearGradient></defs><path d="M4 64 A30 30 0 0 1 60 64 Z" fill="url(#pl2)"/><circle cx="18" cy="50" r="2.4" fill="#fff" opacity=".25"/><circle cx="47" cy="56" r="3" fill="#fff" opacity=".2"/><g transform="translate(30 6.5)"><rect x="-6" y="27" width="12" height="11" rx="4" fill="#fff"/><circle cx="0" cy="20.5" r="8" fill="#fff"/><rect x="-5.4" y="17" width="10.8" height="6.6" rx="3.3" fill="#6EA8FF"/><rect x="-7.5" y="35.5" width="15" height="4.5" rx="2.2" fill="#fff"/><path d="M4.5 38.5 L16 38.5 L19.5 30 L9 30 Z" fill="#cfd6e2"/><rect x="11" y="32.6" width="6" height="1.5" rx=".7" fill="#6EA8FF"/></g><circle cx="54" cy="12" r="1.6" fill="#fff"/><circle cx="9" cy="18" r="1.1" fill="#fff"/></svg><div class="cd" id="cd">T-3</div><div class="bar"><i></i></div></div></div>
 <div id="prog"></div>
@@ -459,7 +465,7 @@ footer .fl{display:flex;gap:18px}footer .fl a:hover{color:#fff}
 </main>
 
 <main id="legal" class="view" aria-label="Legal">
-<section class="lhero"><img src="station.webp" alt="The International Space Station above the Earth"><div class="ltxt" data-sc="out">
+<section class="lhero"><div class="stwrap" data-sc="drift" data-sp=".22" aria-hidden="true"><div class="stfloat"><img class="st" src="station-cut.webp" alt=""><div class="glint"></div></div></div><div class="ltxt" data-sc="out">
  <div class="k">Docking bay · The space station</div>
  <h1 class="mh1">The fine print,<br>in orbit.</h1>
  <p class="lead2">Who runs this site, who hosts it and what we do with your data. Short, clear, no small print hidden in a crater.</p>
@@ -575,7 +581,7 @@ function show(v){views[cur].classList.remove('on');views[v].classList.add('on');
 function go(id,push){const v=viewOf(id);const target=()=>{const el=(id&&id!=='home'&&id!=='work')?document.getElementById(id):null;if(el)el.scrollIntoView();else scrollTo(0,0)};
  if(v===cur){if(id==='home'||id==='work')sTo(0);else{const el=document.getElementById(id);if(el)sTo(el.getBoundingClientRect().top+scrollY-70)}return}
  if(rm||busy){show(v);target();return}
- busy=true;veil.className='';void veil.offsetWidth;vpi.src={home:'earth.webp',work:'mars.webp',contact:'sun.webp',legal:'station-sq.webp'}[v];vpi.classList.toggle('sq',v==='legal');vpt.textContent={home:'Earth  ·  Home',work:'Mars  ·  Our work',contact:'The Sun  ·  Contact',legal:'The station  ·  Legal'}[v];views[cur].classList.add('leaving');veil.classList.add('on');
+ busy=true;veil.className='';void veil.offsetWidth;vpi.src={home:'earth.webp',work:'mars.webp',contact:'sun.webp',legal:'station-cut.webp'}[v];vpt.textContent={home:'Earth  ·  Home',work:'Mars  ·  Our work',contact:'The Sun  ·  Contact',legal:'The station  ·  Legal'}[v];views[cur].classList.add('leaving');veil.classList.add('on');
  setTimeout(()=>{views[cur].classList.remove('leaving');show(v);target()},820);setTimeout(()=>{veil.className='';busy=false},1650)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);e.preventDefault();go(id);try{history.replaceState(null,'','#'+(viewOf(id)==='legal'?id:viewOf(id)!=='home'?viewOf(id):id))}catch(_){}});
 {const h0=location.hash.slice(1);const v0=viewOf(h0);if(v0!=='home'){show(v0);if(h0==='notice'||h0==='privacy')setTimeout(()=>{const el=document.getElementById(h0);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-70)},300)}}
