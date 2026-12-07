@@ -173,22 +173,20 @@ body{transition:background 1s}
 .mcta{text-align:center}.mcta h2{margin:0 auto;font-size:clamp(44px,6vw,88px);max-width:640px}.mcta .sub{margin:20px auto 0}
 .cta2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 body.onmars .pill.w:hover{background:#E8703F;border-color:#E8703F;color:#fff}
-/* ship transition */
-#ship{position:fixed;top:50%;left:0;width:min(46vw,440px);z-index:90;pointer-events:none;transform:translate(-120%,-50%);opacity:0}
-#ship svg{width:100%;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
-#ship .flame{transform-origin:44px 45px;animation:flick .12s infinite alternate}
-@keyframes flick{to{transform:scaleX(1.25) scaleY(.85)}}
-#ship .trail{position:absolute;right:88%;top:50%;height:3px;width:120vw;background:linear-gradient(90deg,transparent,rgba(255,170,110,.7));transform:translateY(-50%);border-radius:3px}
-#ship.go{animation:fly 1.9s cubic-bezier(.55,.05,.35,1) forwards;opacity:1}
-#ship.back{animation:flyb 1.9s cubic-bezier(.55,.05,.35,1) forwards;opacity:1}
-#ship.back svg{transform:scaleX(-1)}#ship.back .trail{right:auto;left:88%;background:linear-gradient(270deg,transparent,rgba(160,200,255,.7))}
-@keyframes fly{0%{transform:translate(-110%,-30%) rotate(-6deg)}45%{transform:translate(calc(50vw - 50%),-50%) rotate(0)}55%{transform:translate(calc(50vw - 50%),-52%) rotate(0)}100%{transform:translate(110vw,-90%) rotate(-10deg)}}
-@keyframes flyb{0%{transform:translate(110vw,-30%) rotate(6deg)}45%{transform:translate(calc(50vw - 50%),-50%)}55%{transform:translate(calc(50vw - 50%),-52%)}100%{transform:translate(-110%,-90%) rotate(10deg)}}
-#veil{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;background:#000}
-#veil.on{animation:veil 1.9s ease forwards}
-@keyframes veil{0%{opacity:0}40%,55%{opacity:1}100%{opacity:0}}
-@media(max-width:860px){.proj,.proj:nth-child(even){grid-template-columns:1fr;gap:34px}.proj:nth-child(even) .shots{order:0}.tel{width:30%}.mars{width:170vw;right:-60vw;bottom:-110vw}#ship{width:70vw}}
-@media(prefers-reduced-motion:reduce){#ship,#veil{display:none}.proj.rv .shots,.proj.rv .pinfo{opacity:1!important;transform:none!important}}
+/* transition : on traverse le noir vers la planète suivante */
+#veil{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;background:#000;display:grid;place-items:center}
+#veil .vp{display:grid;justify-items:center;gap:26px}
+#veil img{width:min(34vw,300px);aspect-ratio:1;object-fit:contain;opacity:0}
+#veil p{margin:0;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.6);opacity:0;font-weight:500}
+#veil.on{animation:veil 1.6s cubic-bezier(.65,0,.35,1) forwards}
+#veil.on img{animation:vpimg 1.6s cubic-bezier(.3,0,.2,1) forwards}
+#veil.on p{animation:vptxt 1.6s ease forwards}
+@keyframes veil{0%{opacity:0}28%,62%{opacity:1}100%{opacity:0}}
+@keyframes vpimg{0%,15%{opacity:0;transform:scale(.6);filter:blur(12px)}48%{opacity:1;transform:scale(.92);filter:blur(0)}66%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2.4);filter:blur(6px)}}
+@keyframes vptxt{0%,25%{opacity:0;transform:translateY(8px)}45%,62%{opacity:1;transform:none}80%,100%{opacity:0}}
+main.view.leaving{transition:transform .5s cubic-bezier(.6,0,.4,1),filter .5s,opacity .5s;transform:scale(.97);filter:blur(6px);opacity:.4}
+@media(max-width:860px){.proj,.proj:nth-child(even){grid-template-columns:1fr;gap:34px}.proj:nth-child(even) .shots{order:0}.tel{width:30%}.mars{width:170vw;right:-60vw;bottom:-110vw}#veil img{width:56vw}}
+@media(prefers-reduced-motion:reduce){#veil{display:none}.proj.rv .shots,.proj.rv .pinfo{opacity:1!important;transform:none!important}}
 
 /* smooth junctions */
 .moon{-webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);height:44vh!important;bottom:-8vh!important}
@@ -339,18 +337,8 @@ body.onsun nav a:not(.pill){text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 2px rgba(
  <div class="done" id="done" hidden><div class="dsun"></div><h2>Request received.</h2><p id="dmsg"></p><a class="pill" href="#home">Back to the Moon</a></div>
 </section>
 </main>
-<div id="ship" aria-hidden="true"><div class="trail"></div><svg viewBox="0 0 220 90"><defs><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9d2e0"/></linearGradient><linearGradient id="fl" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffd27a"/><stop offset=".7" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/></linearGradient></defs>
-<g class="flame"><path d="M44 45 C30 33 10 38 0 45 C10 52 30 57 44 45Z" fill="url(#fl)"/></g>
-<path d="M60 26 L40 10 L52 10 L82 26Z" fill="#6EA8FF"/><path d="M60 64 L40 80 L52 80 L82 64Z" fill="#6EA8FF"/>
-<path d="M46 32 Q46 24 56 24 L150 24 Q196 26 214 45 Q196 64 150 66 L56 66 Q46 66 46 58Z" fill="url(#hull)"/>
-<rect x="40" y="34" width="10" height="22" rx="3" fill="#8a96aa"/>
-<path d="M70 45 H140" stroke="#6EA8FF" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-<circle cx="164" cy="45" r="15" fill="#0b1220" stroke="#c9d2e0" stroke-width="3"/>
-<g transform="translate(164 46)"><circle r="8.6" fill="#fff"/><rect x="-5.8" y="-3.6" width="11.6" height="7" rx="3.5" fill="#6EA8FF"/><path d="M-3.6 -1.6 q1-1 2.4-1.2" stroke="#fff" stroke-width="1" stroke-linecap="round" fill="none"/></g>
-<path d="M152 34 q8-6 18-2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
-<circle cx="100" cy="36" r="2" fill="#6EA8FF"/><circle cx="110" cy="36" r="2" fill="#cfd6e2"/><circle cx="120" cy="36" r="2" fill="#cfd6e2"/>
-</svg></div>
-<div id="veil" aria-hidden="true"></div>
+
+<div id="veil" aria-hidden="true"><div class="vp"><img id="vpi" alt=""><p id="vpt"></p></div></div>
 <footer><span>Sitestronaut · Websites and AI agents</span><span>Earthrise: NASA, Apollo 8, 1968 · Mars: ESA &amp; MPS for OSIRIS Team, CC BY-SA 3.0 IGO<span id="suncred"></span></span></footer>
 <script>
 {
@@ -425,15 +413,15 @@ const P=[
 document.getElementById('plist').innerHTML=P.map(([k,t,d,tags,cat])=>`<article class="proj rv"><div class="shots"><div class="pcw"><img src="work/${k}-pc.webp" alt="${t} website, desktop" loading="lazy"></div><div class="tel"><img src="work/${k}-tel.webp" alt="${t} website, phone" loading="lazy"></div></div><div class="pinfo"><div class="tag">${cat}</div><h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
 document.querySelectorAll('#work .rv, #work h2').forEach(el=>io.observe(el));
 const views={home:document.getElementById('home'),work:document.getElementById('work'),contact:document.getElementById('contact')};const ORD={home:0,work:1,contact:2};
-const ship=document.getElementById('ship'),veil=document.getElementById('veil');let cur='home',busy=false;
+const veil=document.getElementById('veil'),vpi=document.getElementById('vpi'),vpt=document.getElementById('vpt');let cur='home',busy=false;
 function viewOf(id){if(id==='contact')return'contact';if(id==='work'||id==='projects')return'work';if(id==='launch'||!id||id==='home'||id==='top')return'home';const el=document.getElementById(id);return el&&el.closest('#work')?'work':el&&el.closest('#contact')?'contact':'home'}
 function show(v){views[cur].classList.remove('on');views[v].classList.add('on');cur=v;mars=v==='work'?1:v==='contact'?2:0;document.body.classList.toggle('onmars',v==='work');document.body.classList.toggle('onsun',v==='contact');
  if(v!=='home'){views[v].querySelectorAll('.rv').forEach(el=>{el.classList.remove('in');io.observe(el)})}onScroll()}
 function go(id,push){const v=viewOf(id);const target=()=>{const el=(id&&id!=='home'&&id!=='work')?document.getElementById(id):null;if(el)el.scrollIntoView();else scrollTo(0,0)};
  if(v===cur){if(id==='home'||id==='work')sTo(0);else{const el=document.getElementById(id);if(el)sTo(el.getBoundingClientRect().top+scrollY-70)}return}
  if(rm||busy){show(v);target();return}
- busy=true;ship.className='';veil.className='';void ship.offsetWidth;ship.classList.add(ORD[v]>ORD[cur]?'go':'back');veil.style.background={work:'radial-gradient(circle at 50% 50%,#6b2410,#0f0604 70%)',contact:'radial-gradient(circle at 50% 50%,#ffb23f,#7a3306 45%,#110802 75%)',home:'radial-gradient(circle at 50% 50%,#13213d,#000 70%)'}[v];veil.classList.add('on');
- setTimeout(()=>{show(v);target()},850);setTimeout(()=>{ship.className='';veil.className='';busy=false},1950)}
+ busy=true;veil.className='';void veil.offsetWidth;vpi.src={home:'earth.webp',work:'mars.webp',contact:'sun.webp'}[v];vpt.textContent={home:'Earth  ·  Home',work:'Mars  ·  Our work',contact:'The Sun  ·  Contact'}[v];views[cur].classList.add('leaving');veil.classList.add('on');
+ setTimeout(()=>{views[cur].classList.remove('leaving');show(v);target()},820);setTimeout(()=>{veil.className='';busy=false},1650)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);e.preventDefault();go(id);try{history.replaceState(null,'','#'+(viewOf(id)!=='home'?viewOf(id):id))}catch(_){}});
 if(location.hash==='#work'){show('work')}else if(location.hash==='#contact'){show('contact')}
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(viewOf(id)!==cur)go(id)});
