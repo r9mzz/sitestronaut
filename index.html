@@ -374,6 +374,7 @@ mark.todo{background:rgba(255,196,80,.12);color:#ffcf70;border:1px dashed rgba(2
 .lback{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
 footer .fl{display:flex;gap:18px}footer .fl a:hover{color:#fff}
 @media(max-width:760px){.lhero{height:90svh;min-height:640px}.stwrap{width:96vw;right:2vw;top:104px}.ltxt{bottom:4vh;left:20px;right:20px;width:auto}.lgrid{grid-template-columns:1fr;gap:12px;margin-top:32px}.lcard{padding:24px 22px}.ltabs .pill,.lback .pill{flex:1}}
+h2.sw .w{transition:opacity .25s,transform .35s,filter .25s}
 </style></head><body class="loading onhome">
 <div id="intro" aria-hidden="true"><div class="in"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset="1" stop-color="#3f74e0"/></linearGradient></defs><path d="M4 64 A30 30 0 0 1 60 64 Z" fill="url(#pl2)"/><circle cx="18" cy="50" r="2.4" fill="#fff" opacity=".25"/><circle cx="47" cy="56" r="3" fill="#fff" opacity=".2"/><g transform="translate(30 6.5)"><rect x="-6" y="27" width="12" height="11" rx="4" fill="#fff"/><circle cx="0" cy="20.5" r="8" fill="#fff"/><rect x="-5.4" y="17" width="10.8" height="6.6" rx="3.3" fill="#6EA8FF"/><rect x="-7.5" y="35.5" width="15" height="4.5" rx="2.2" fill="#fff"/><path d="M4.5 38.5 L16 38.5 L19.5 30 L9 30 Z" fill="#cfd6e2"/><rect x="11" y="32.6" width="6" height="1.5" rx=".7" fill="#6EA8FF"/></g><circle cx="54" cy="12" r="1.6" fill="#fff"/><circle cx="9" cy="18" r="1.1" fill="#fff"/></svg><div class="cd" id="cd">T-3</div><div class="bar"><i></i></div></div></div>
 <div id="prog"></div>
@@ -394,7 +395,7 @@ footer .fl{display:flex;gap:18px}footer .fl a:hover{color:#fff}
 </section>
 
 <section class="band" id="websites">
- <h2 class="rv">Two things, done properly. A website that looks the part, and agents that never sleep.</h2>
+ <h2 class="sw" data-sc="words">Two things, done properly. A website that looks the part, and agents that never sleep.</h2>
  <div class="two">
   <article class="card rv"><div class="glow"></div><div class="mvis mv-web" aria-hidden="true"><img src="work/bridal-tel.webp" alt=""><img src="work/dj-tel.webp" alt=""><img src="work/bakery-tel.webp" alt=""></div>
    <h3>Websites</h3><p>Designed and coded from scratch, fast on every phone, in your colours. No templates, no page builder.</p>
@@ -522,7 +523,7 @@ function onScroll(){sy=scrollY;prog.style.transform=`scaleX(${sy/(document.docum
  const pr=plan.getBoundingClientRect();const pp=Math.min(1,Math.max(0,(h*.75-pr.top)/(pr.height+h*.25)));plan.style.setProperty('--pl',pp);steps.forEach((st,i)=>st.classList.toggle('lit',pp>i/4+.02))}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 document.querySelectorAll('h2').forEach(h=>{h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="transition-delay:${i*.05}s">${w}</span>`).join(' ')});
-document.querySelectorAll('h2:not(.rv)').forEach(h=>{if(!h.closest('.rv'))h.classList.add('rv')});
+document.querySelectorAll('h2:not(.rv):not([data-sc])').forEach(h=>{if(!h.closest('.rv'))h.classList.add('rv')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('step')||el.classList.contains('card')?(i%4)*.12:0)+'s';io.observe(el)});
 const convo=[['c',"Hi! Are you open on Sunday? I'd like a table for 4."],['a',"Hi! Yes, Sunday from 12 to 10 pm. What time works for you?"],['c',"8 pm?"],['a',"Done ✓ Table for 4, Sunday at 8 pm. You'll get a confirmation by text."],['c',"Perfect, thank you!"],['a',"See you Sunday 🌙"]];
@@ -673,6 +674,7 @@ else if(t==='par'){el.style.translate='0 '+(-(r.top+r.height/2-h/2)*sp).toFixed(
 else if(t==='mq'){el.style.translate=((r.top-h)*sp).toFixed(1)+'px 0'}
 else if(t==='drift'){el.style.translate='0 '+(y*sp).toFixed(1)+'px';el.style.rotate=(y*.015).toFixed(2)+'deg'}
 else if(t==='out'){const p=cl(y/(h*.7));el.style.opacity=(1-p*.85).toFixed(3);el.style.translate='0 '+(-p*70).toFixed(1)+'px';el.style.filter=p>.01?'blur('+(p*6).toFixed(1)+'px)':''}
+else if(t==='words'){const ws=el.querySelectorAll('.w'),n=ws.length;const p=cl((h*.98-r.top)/(h*.42))*(n+2);ws.forEach((w,i)=>{const q=cl(p-i);w.style.opacity=q.toFixed(3);w.style.transform='translateY('+((1-q)*.6).toFixed(3)+'em)';w.style.filter=q<1?'blur('+((1-q)*10).toFixed(1)+'px)':'none'})}
 else if(t==='fill'){const ws=el.querySelectorAll('.fw');const p=cl((h*.8-r.top)/(r.height+h*.3));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}})}
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);
 new MutationObserver(()=>setTimeout(run,60)).observe(document.body,{attributes:true,attributeFilter:['class']});
