@@ -287,6 +287,63 @@ body:not(.onhome) #astro{opacity:0;transform:translateY(20px);pointer-events:non
 .mqt.f{color:rgba(255,255,255,.9);-webkit-text-stroke:0}
 .fill .fw{color:rgba(255,255,255,.2);transition:color .35s}.fill .fw.on{color:#eef2f8}
 [data-sc]{will-change:transform}
+
+.mvis,.mdots{display:none}
+/* ===== Accueil sur téléphone ===== */
+@media(max-width:760px){
+#home .hero{height:100svh;min-height:600px}
+#home .htxt{z-index:3;top:max(88px,11vh);bottom:90px;left:20px;right:20px;width:auto;display:flex;flex-direction:column}
+#home h1{font-size:clamp(42px,12vw,58px);line-height:.93;margin-top:12px}
+#home .lead{font-size:15px;line-height:1.5;margin-top:14px;max-width:none}
+#home .cta{margin-top:auto;flex-wrap:nowrap;gap:10px}
+#home .cta .pill{flex:1;height:52px;font-size:15px;padding:0 12px}
+#home .cue{display:none}
+#home .earthwrap{width:min(52vw,calc((100svh - 470px)*1.25));margin-left:calc(min(52vw,calc((100svh - 470px)*1.25))/-2);bottom:166px}
+#home .cta .pill:not(.w){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}
+#home .band{padding:76px 20px 60px;margin-top:-3vh}
+#home h2{font-size:clamp(34px,9.6vw,44px);line-height:1.02}
+/* cartes en carrousel à glisser */
+#home .two{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:34px -20px 0;padding:6px 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#home .two::-webkit-scrollbar{display:none}
+#home .two .card{flex:0 0 84%;scroll-snap-align:center;min-height:470px;padding:24px;transition:scale .5s cubic-bezier(.2,.7,.1,1),opacity .5s,border-color .4s,transform 1s cubic-bezier(.2,.7,.1,1),filter 1s}
+#home .two .card:not(.act){scale:.93;opacity:.5}
+#home .card h3{font-size:30px}
+#home .card p{font-size:15px}
+.mvis{display:block;position:relative;height:210px;margin:-4px -4px 18px}
+.mv-web img{position:absolute;top:0;width:34%;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);animation:fl 6s ease-in-out infinite}
+.mv-web img:nth-child(1){left:2%;top:26px;rotate:-8deg;animation-delay:-1s}
+.mv-web img:nth-child(2){left:33%;z-index:2;width:36%}
+.mv-web img:nth-child(3){right:2%;top:26px;rotate:8deg;animation-delay:-3s}
+@keyframes fl{50%{translate:0 -8px}}
+.mv-ai{display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.mv-ai .b{max-width:78%;padding:9px 13px;border-radius:16px;font-size:13.5px;line-height:1.35;opacity:0;animation:bub 8s infinite}
+.mv-ai .c{background:rgba(255,255,255,.08);align-self:flex-start;border-bottom-left-radius:5px}
+.mv-ai .a{background:#6EA8FF;color:#06101f;align-self:flex-end;border-bottom-right-radius:5px}
+.mv-ai .b:nth-child(2){animation-delay:1s}.mv-ai .b:nth-child(3){animation-delay:2s}.mv-ai .b:nth-child(4){animation-delay:3s}
+@keyframes bub{0%{opacity:0;translate:0 10px}6%,80%{opacity:1;translate:0 0}90%,100%{opacity:0}}
+.mdots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.mdots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.25);transition:width .4s,background .4s}
+.mdots i.on{width:22px;background:#6EA8FF}
+/* agent */
+#home .agent{gap:36px}
+#home .phone{min-height:360px;border-radius:30px}
+#home .feat{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:26px}
+#home .feat div{flex-direction:column;justify-content:flex-start;gap:6px;border:1px solid var(--line);border-radius:16px;padding:14px 12px;font-size:14px;font-weight:600;background:rgba(255,255,255,.03)}
+#home .feat span{font-size:12.5px;font-weight:400;line-height:1.35}
+/* plan en ligne verticale qui se remplit */
+#home .plan{grid-template-columns:1fr!important;row-gap:30px;padding-left:36px;margin-top:38px}
+#home .plan:before{display:block!important;left:5px;right:auto;top:8px;bottom:8px;width:1px;height:auto}
+#home .plan:after{display:block!important;left:5px;top:8px;width:2px;height:calc(100% - 16px);background:linear-gradient(var(--blue),#fff);transform-origin:top;transform:scaleY(var(--pl,0))}
+#home .step{padding-top:0}
+#home .step:before{left:-36px;top:5px}
+#home .step h3{font-size:24px}
+#home .step p{font-size:15px}
+#home .step.rv{transform:translateX(46px);filter:blur(6px)}
+#home .step.rv.in{transform:none;filter:none}
+#home .launch{min-height:80svh;padding:90px 20px 140px}
+#home .earth2{width:112vw}
+#home .cta2 .pill{height:54px;padding:0 30px;font-size:16px}
+}
 </style></head><body class="loading onhome">
 <div id="intro" aria-hidden="true"><div class="in"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset="1" stop-color="#3f74e0"/></linearGradient></defs><path d="M4 64 A30 30 0 0 1 60 64 Z" fill="url(#pl2)"/><circle cx="18" cy="50" r="2.4" fill="#fff" opacity=".25"/><circle cx="47" cy="56" r="3" fill="#fff" opacity=".2"/><g transform="translate(30 6.5)"><rect x="-6" y="27" width="12" height="11" rx="4" fill="#fff"/><circle cx="0" cy="20.5" r="8" fill="#fff"/><rect x="-5.4" y="17" width="10.8" height="6.6" rx="3.3" fill="#6EA8FF"/><rect x="-7.5" y="35.5" width="15" height="4.5" rx="2.2" fill="#fff"/><path d="M4.5 38.5 L16 38.5 L19.5 30 L9 30 Z" fill="#cfd6e2"/><rect x="11" y="32.6" width="6" height="1.5" rx=".7" fill="#6EA8FF"/></g><circle cx="54" cy="12" r="1.6" fill="#fff"/><circle cx="9" cy="18" r="1.1" fill="#fff"/></svg><div class="cd" id="cd">T-3</div><div class="bar"><i></i></div></div></div>
 <div id="prog"></div>
@@ -309,13 +366,14 @@ body:not(.onhome) #astro{opacity:0;transform:translateY(20px);pointer-events:non
 <section class="band" id="websites">
  <h2 class="rv">Two things, done properly. A website that looks the part, and agents that never sleep.</h2>
  <div class="two">
-  <article class="card rv"><div class="glow"></div>
+  <article class="card rv"><div class="glow"></div><div class="mvis mv-web" aria-hidden="true"><img src="work/bridal-tel.webp" alt=""><img src="work/dj-tel.webp" alt=""><img src="work/bakery-tel.webp" alt=""></div>
    <h3>Websites</h3><p>Designed and coded from scratch, fast on every phone, in your colours. No templates, no page builder.</p>
    <ul><li>Showcase</li><li>Booking and orders</li><li>Redesign</li><li>Multilingual</li></ul></article>
   <article class="card rv" id="agents"><div class="glow" style="background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)"></div>
-   <h3>AI agents</h3><p>Assistants that reply to your clients on Instagram, WhatsApp and your website, take bookings and follow up for you.</p>
+   <div class="mvis mv-ai" aria-hidden="true"><span class="b c">Hi! Open on Sunday?</span><span class="b a">Yes, 12 to 10 pm. Book a table?</span><span class="b c">8 pm for 4 please</span><span class="b a">Done ✓ See you Sunday!</span></div><h3>AI agents</h3><p>Assistants that reply to your clients on Instagram, WhatsApp and your website, take bookings and follow up for you.</p>
    <ul><li>Instagram DMs</li><li>WhatsApp</li><li>Website chat</li><li>Follow-ups</li></ul></article>
  </div>
+ <div class="mdots" aria-hidden="true"><i class="on"></i><i></i></div>
 </section>
 
 <section class="band agent">
@@ -410,7 +468,7 @@ function play(){box.innerHTML='';box.appendChild(ty);let t=400;
  convo.forEach(([w,txt])=>{if(w==='a'){setTimeout(()=>{ty.classList.add('on');box.appendChild(ty)},t);t+=1300}
   setTimeout(()=>{ty.classList.remove('on');const m=document.createElement('div');m.className='m '+w;m.textContent=txt;box.insertBefore(m,ty);requestAnimationFrame(()=>m.classList.add('on'))},t);t+=w==='c'?1400:900});
  setTimeout(play,t+4000)}
-const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.3});io2.observe(box);
+const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:0,rootMargin:'0px 0px -10% 0px'});io2.observe(box);
 
 // smooth wheel scrolling (mouse only)
 let sTarget=scrollY,sCur=scrollY,sRun=false;
@@ -555,5 +613,10 @@ else if(t==='fill'){const ws=el.querySelectorAll('.fw');const p=cl((h*.8-r.top)/
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);
 new MutationObserver(()=>setTimeout(run,60)).observe(document.body,{attributes:true,attributeFilter:['class']});
 setTimeout(run,100);window.__scrun=run})();
+
+/* carrousel des cartes (téléphone) */
+(function(){const tw=document.querySelector('#home .two'),dots=document.querySelectorAll('#home .mdots i');if(!tw)return;const cards=[...tw.querySelectorAll('.card')];
+function upd(){if(innerWidth>760){cards.forEach(c=>c.classList.remove('act'));return}const m=tw.scrollLeft+tw.clientWidth/2;let bi=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(d<bd){bd=d;bi=i}});cards.forEach((c,i)=>c.classList.toggle('act',i===bi));dots.forEach((d,i)=>d.classList.toggle('on',i===bi))}
+tw.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
 </script>
 </body></html>
